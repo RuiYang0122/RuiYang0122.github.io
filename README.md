@@ -7,7 +7,8 @@ Minimal academic-style personal homepage, inspired by [zhenwwang.github.io](http
 ## Structure
 
 - `index.html` — single-file site (embedded CSS/JS), light/dark theme, responsive
-- `images/avatar.jpg` — profile photo
+- `images/avatar-2026.jpg` — profile photo (current)
+- `images/avatar.jpg` — previous profile photo, kept as an archive
 
 ## Local preview
 
