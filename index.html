@@ -11,6 +11,9 @@
   <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 
+  <!-- Chinese name brush script: Zhi Mang Xing (SIL OFL), subset to 杨瑞 only -->
+  <link rel="preload" href="fonts/rui-name.woff2" as="font" type="font/woff2" crossorigin>
+
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
@@ -25,6 +28,16 @@
   </script>
 
   <style>
+    /* Brush-script glyphs for 杨瑞 only; falls back to system Xingkai fonts. */
+    @font-face {
+      font-family: 'Rui Name';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('fonts/rui-name.woff2') format('woff2');
+      unicode-range: U+6768, U+745E;
+    }
+
     /* ==================================================================
        Design tokens
        ================================================================== */
@@ -231,6 +244,17 @@
       letter-spacing: -0.03em;
       line-height: 1.1;
       margin: 0;
+    }
+    .name-zh {
+      font-family: 'Rui Name', 'Xingkai SC', 'STXingkai', '华文行楷', serif;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+    .hero-name .name-zh {
+      margin-left: 0.25em;
+      font-size: 0.8em;
+      color: var(--text-2);
     }
     .hero-rule {
       width: 36px;
@@ -728,6 +752,7 @@
       font-size: 14px;
       color: var(--text-4);
     }
+    .footer-note .name-zh { font-size: 1.1em; color: var(--text-3); }
     .footer-links { display: flex; align-items: center; gap: 16px; font-size: 16px; }
     .footer-links a { color: var(--text-4); transition: color 0.2s var(--ease); }
     .footer-links a:hover { color: var(--text-2); }
@@ -774,7 +799,7 @@
     <div class="container">
       <div class="hero-main">
         <div class="hero-text">
-          <h1 class="hero-name reveal">Rui Yang</h1>
+          <h1 class="hero-name reveal">Rui Yang <span class="name-zh" lang="zh">杨瑞</span></h1>
           <div class="hero-rule reveal reveal-2"></div>
           <div class="hero-bio-wrap reveal reveal-3">
             <div class="hero-bio">
@@ -998,7 +1023,7 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <span class="footer-note">© 2026 Rui Yang</span>
+      <span class="footer-note">© 2026 Rui Yang · <span class="name-zh" lang="zh">杨瑞</span></span>
       <div class="footer-links">
         <a href="https://github.com/RuiYang0122" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
         <a href="mailto:yangrui0122@foxmail.com" title="Email" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
