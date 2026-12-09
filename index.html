@@ -471,16 +471,6 @@
       max-width: 66ch;
     }
     .exp-detail p:last-child { margin-bottom: 0; }
-    .exp-thumb {
-      flex-shrink: 0;
-      width: 160px;
-      height: 90px;
-      object-fit: contain;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
-      background: #ffffff;
-    }
     /* Competition */
     .comp-item {
       display: flex;
@@ -526,14 +516,16 @@
       will-change: transform;
     }
     .zoom-trigger:hover { transform: translateY(-6px); }
-    .zoom-trigger img {
+    .zoom-trigger img,
+    .zoom-trigger video {
       display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
       transition: transform 0.4s ease, filter 0.4s ease;
     }
-    .zoom-trigger:hover img {
+    .zoom-trigger:hover img,
+    .zoom-trigger:hover video {
       transform: scale(1.05);
       filter: brightness(0.85);
     }
@@ -779,7 +771,6 @@
       .nav-links { gap: 14px; }
       .exp-item { flex-wrap: wrap; }
       .exp-logo-wrap { width: 110px; }
-      .exp-thumb { width: 132px; height: 74px; }
       .zoom-trigger { width: 132px; height: 74px; }
       .hero-bio { padding: 12px 14px; }
       .hero-bio-wrap { margin-top: 110px; }
@@ -871,7 +862,9 @@
                 <p>On-device vision algorithm research for panoramic UAVs.</p>
               </div>
             </div>
-            <video src="images/uav.mp4" class="exp-thumb" autoplay loop muted playsinline aria-label="UAV"></video>
+            <button class="zoom-trigger" type="button" data-kind="video" data-src="images/uav-preview.mp4" aria-label="Preview UAV video">
+              <video src="images/uav.mp4" autoplay loop muted playsinline aria-label="UAV"></video>
+            </button>
           </div>
 
           <div class="exp-item reveal reveal-2">
