@@ -479,12 +479,18 @@
     }
     .comp-body { flex: 1 1 auto; min-width: 0; }
     .comp-title {
+      position: relative;
       display: block;
       font-size: 18px;
       font-weight: 600;
       color: var(--text);
       letter-spacing: -0.01em;
       line-height: 1.45;
+    }
+    /* Trophy hangs in the gutter so the title wraps exactly like the others */
+    .comp-trophy {
+      position: absolute;
+      left: -1.35em;
     }
     .comp-meta {
       display: flex;
@@ -534,6 +540,18 @@
       height: 146px;
       align-self: flex-start;
     }
+    .comp-thumb.comp-thumb--cert {
+      width: 103px;
+      height: 146px;
+    }
+    /* Keeps the text column the same width as the photo rows below */
+    .comp-thumb-col {
+      width: 260px;
+      flex-shrink: 0;
+      display: flex;
+      justify-content: center;
+    }
+    .comp-item + .comp-item { margin-top: 32px; }
 
     /* ==================================================================
        Memories (photo wall)
@@ -778,6 +796,7 @@
       .hero-btn { padding: 6px 8px; font-size: 13px; }
       .comp-item { flex-direction: column; gap: 16px; }
       .comp-thumb { width: 100%; aspect-ratio: 16 / 9; }
+      .comp-thumb-col { width: auto; }
       .memories-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
@@ -949,6 +968,20 @@
         </div>
         <div class="comp-item reveal reveal-1">
           <div class="comp-body">
+            <span class="comp-title"><span class="comp-trophy">🏆</span>21st National University Students Intelligent Car Race · 5G Remote Autonomous Driving Vehicle Challenge</span>
+            <div class="comp-meta">
+              <span class="pub-venue">First Prize · National Finals (Ranked 1st)</span>
+              <span class="comp-role">Algorithm Architect · Codebase &amp; Algorithm Design</span>
+            </div>
+          </div>
+          <div class="comp-thumb-col">
+            <button class="zoom-trigger comp-thumb comp-thumb--cert" type="button" data-kind="image" data-src="images/certificate-21st.jpg" aria-label="View award certificate">
+              <img src="images/certificate-21st.jpg" alt="First prize certificate — 21st National University Students Intelligent Car Race, national finals" loading="lazy">
+            </button>
+          </div>
+        </div>
+        <div class="comp-item reveal reveal-2">
+          <div class="comp-body">
             <span class="comp-title">20th National University Students Intelligent Car Race · 5G Remote Autonomous Driving Vehicle Challenge</span>
             <div class="comp-meta">
               <span class="pub-venue">First Prize · North China Division (Ranked 2nd)</span>
@@ -981,7 +1014,7 @@
             <div class="project-tags">
               <span class="tag">YOLO</span>
               <span class="tag">FFmpeg</span>
-              <span class="tag star"><i class="fa-solid fa-star"></i> 23</span>
+              <span class="tag star"><i class="fa-solid fa-star"></i> 24</span>
             </div>
           </div>
         </div>
